@@ -1,5 +1,5 @@
 // Tiny cache-first service worker for offline use.
-const CACHE = "nianfo-v1";
+const CACHE = "nianfo-v2";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./apple-touch-icon.png", "./icon-512.png"];
 
 self.addEventListener("install", (event) => {

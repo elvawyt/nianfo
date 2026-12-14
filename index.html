@@ -142,6 +142,9 @@
   .hx .line { font-size: 16px; letter-spacing: 0.1em; text-align: center; }
   .hx .q { font-size: 13px; color: var(--fg3); margin-top: 8px; text-align: center; }
   noscript { display: block; padding: 16px; text-align: center; color: #b5543b; }
+  .mantra { display:none; text-align:center; margin:4px auto 6px; line-height:1.5; }
+  .mantra b { display:block; font-size:24px; font-weight:600; letter-spacing:4px; }
+  .mantra span { display:block; font-size:14px; opacity:.65; letter-spacing:1px; }
 </style>
 </head>
 <body>
@@ -152,6 +155,7 @@
   <div class="chips" id="names"></div>
 
   <div class="name" id="nameNow"></div>
+  <div class="mantra" id="mantra"></div>
 
   <button class="tap" id="tap" type="button" aria-label="念一声，加一">
     <svg viewBox="0 0 300 300" aria-hidden="true">
@@ -205,6 +209,7 @@
 <script>
 (function () {
   "use strict";
+  var MANTRA = {"六字大明咒": ["嗡 嘛 呢 叭 咪 吽", "ōng mā nī bēi mēi hōng"], "文殊菩萨心咒": ["嗡 阿 喇 巴 扎 那 谛", "ōng ā rā bā zhā nà dì"]};
   var NAMES = ["南无阿弥陀佛", "南无观世音菩萨", "南无本师释迦牟尼佛", "南无地藏王菩萨", "南无药师琉璃光如来", "六字大明咒", "文殊菩萨心咒"];
   var ROUNDS = [108, 54, 21, 1000];
   var KEY = "nianfo.v1";
@@ -281,6 +286,8 @@
     nameBtns.forEach(function (b, i) { b.classList.toggle("on", NAMES[i] === n); });
     roundBtns.forEach(function (b, i) { b.classList.toggle("on", ROUNDS[i] === per); });
     $("nameNow").textContent = n;
+    var m = MANTRA[n], em = $("mantra");
+    if (m) { em.innerHTML = "<b></b><span></span>"; em.firstChild.textContent = m[0]; em.lastChild.textContent = m[1]; em.style.display = "block"; } else { em.textContent = ""; em.style.display = "none"; }
     var inRound = cur % per;
     var shown = inRound === 0 && cur > 0 ? per : inRound;
     $("shown").textContent = shown;
