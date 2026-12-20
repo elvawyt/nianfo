@@ -1,6 +1,6 @@
 // Tiny cache-first service worker for offline use.
-const CACHE = "nianfo-v4";
-const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./apple-touch-icon.png", "./icon-512.png"];
+const CACHE = "nianfo-v5";
+const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./apple-touch-icon.png", "./icon-512.png", "./dabei.jpg", "./jinchi.jpg"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
