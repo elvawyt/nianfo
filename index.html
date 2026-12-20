@@ -167,6 +167,13 @@
   }
   .tabs button.on { background: var(--accent); color: var(--accent-fg); }
   .gk { width: 100%; max-width: 520px; display: flex; flex-direction: column; gap: 10px; }
+  #viewCounter {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
   .gk[hidden], #viewCounter[hidden] { display: none; }
   .gk-nav { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 4px; }
   .gk-nav button {
@@ -780,7 +787,7 @@
     });
   });
 
-  var APP_VERSION = "5";
+  var APP_VERSION = "6";
   function checkUpdate() {
     if (!/^https?:$/.test(location.protocol)) return;
     fetch("./version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
