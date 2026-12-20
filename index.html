@@ -141,6 +141,24 @@
   .hx .t { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
   .hx .line { font-size: 16px; letter-spacing: 0.1em; text-align: center; }
   .hx .q { font-size: 13px; color: var(--fg3); margin-top: 8px; text-align: center; }
+
+  .qx { width: 100%; max-width: 380px; }
+  .qx details { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 4px 0; }
+  .qx summary {
+    list-style: none; cursor: pointer; text-align: center; padding: 10px 0;
+    font-size: 16px; font-weight: 600; color: var(--fg);
+  }
+  .qx summary::-webkit-details-marker { display: none; }
+  .qx summary::after { content: " ▾"; color: var(--fg3); font-weight: 400; }
+  .qx details[open] summary::after { content: " ▴"; }
+  .qx h3 { font-size: 14px; color: var(--accent); font-weight: 600; text-align: center; margin: 16px 0 6px; }
+  .qx .ln { font-size: 16px; line-height: 1.7; text-align: center; margin: 4px 0; }
+  .qx .sk { font-size: 17px; font-style: italic; line-height: 1.6; text-align: center; margin: 10px 0 2px; }
+  .qx .rd, .qx .mn { font-size: 14px; color: var(--fg2); line-height: 1.6; text-align: center; margin: 2px 0; }
+  .qx .zy { font-size: 19px; line-height: 2.3; text-align: center; margin: 6px 0 12px; }
+  .qx ruby { ruby-align: center; margin: 0 1px; }
+  .qx rt { font-size: 11px; color: var(--fg2); font-weight: 400; letter-spacing: 0; }
+  .qx .times { font-size: 13px; color: var(--fg3); }
   noscript { display: block; padding: 16px; text-align: center; color: #b5543b; }
   .mantra { display:none; text-align:center; margin:4px auto 6px; line-height:1.5; }
   .mantra b { display:block; font-size:24px; font-weight:600; letter-spacing:4px; }
@@ -151,6 +169,37 @@
 <noscript>这个计数器需要开启 JavaScript 才能使用，请在设置里打开 JavaScript 后再试。</noscript>
 <main class="app">
   <div class="topbar"><button class="mute" id="mute" type="button" aria-pressed="false">🔔 有声</button></div>
+
+  <section class="qx">
+    <details>
+      <summary>前行</summary>
+      <h3>三称</h3>
+      <div class="ln">南无本师释迦牟尼佛 <span class="times">（3遍）</span></div>
+
+      <h3>三皈依</h3>
+      <div class="sk">buddhaṃ śaraṇaṃ gacchāmi</div>
+      <div class="rd">（布达姆～ 夏拉纳姆～ 嘎恰米）</div>
+      <div class="mn">我走向佛的庇护 → 我皈依佛</div>
+      <div class="sk">dharmaṃ śaraṇaṃ gacchāmi</div>
+      <div class="rd">（达尔玛姆～ 夏拉纳姆～ 嘎恰米）</div>
+      <div class="mn">我走向法的庇护 → 我皈依法</div>
+      <div class="sk">saṅghaṃ śaraṇaṃ gacchāmi</div>
+      <div class="rd">（桑嘎姆～ 夏拉纳姆～ 嘎恰米）</div>
+      <div class="mn">我走向僧的庇护 → 我皈依僧 <span class="times">（3遍）</span></div>
+
+      <h3>变亿咒</h3>
+      <div class="zy">
+        <ruby>嗡<rt>ong</rt></ruby>
+        <ruby>三<rt>sān</rt></ruby><ruby>拔<rt>bá</rt></ruby><ruby>惹<rt>rà</rt></ruby>
+        <ruby>三<rt>sān</rt></ruby><ruby>拔<rt>bá</rt></ruby><ruby>惹<rt>rà</rt></ruby>
+        <ruby>波<rt>bō</rt></ruby><ruby>玛<rt>mǎ</rt></ruby><ruby>纳<rt>nà</rt></ruby><ruby>萨<rt>sà</rt></ruby><ruby>惹<rt>rà</rt></ruby>
+        <ruby>嘛<rt>mā</rt></ruby><ruby>哈<rt>hā</rt></ruby><ruby>藏<rt>zànɡ</rt></ruby><ruby>巴<rt>bā</rt></ruby><ruby>巴<rt>bā</rt></ruby>
+        <ruby>吽<rt>hōng</rt></ruby>
+        <ruby>帕<rt>pà</rt></ruby><ruby>得<rt>dé</rt></ruby>
+        <ruby>莎<rt>sō</rt></ruby><ruby>哈<rt>hā</rt></ruby>
+      </div>
+    </details>
+  </section>
 
   <div class="chips" id="names"></div>
 
@@ -482,7 +531,7 @@
 
   render();
 
-  var APP_VERSION = "3";
+  var APP_VERSION = "4";
   function checkUpdate() {
     if (!/^https?:$/.test(location.protocol)) return;
     fetch("./version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
